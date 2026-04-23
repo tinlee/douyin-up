@@ -1,8 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --tech-bg: #030712;
+  --tech-bg-mid: #0a1628;
+  --tech-surface: rgba(15, 23, 42, 0.72);
+  --tech-border: rgba(34, 211, 238, 0.18);
+  --tech-accent: #22d3ee;
+  --tech-accent-soft: rgba(34, 211, 238, 0.12);
+  --tech-text: #e2e8f0;
+  --tech-muted: #94a3b8;
+  --background: var(--tech-bg);
+  --foreground: var(--tech-text);
 }
 
 @theme inline {
@@ -12,15 +20,45 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  overflow-x: clip;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  background-color: var(--tech-bg);
+  background-image:
+    radial-gradient(ellipse 100% 60% at 50% -15%, rgba(34, 211, 238, 0.14), transparent 55%),
+    radial-gradient(ellipse 80% 50% at 100% 50%, rgba(56, 189, 248, 0.06), transparent),
+    radial-gradient(ellipse 60% 40% at 0% 80%, rgba(14, 165, 233, 0.07), transparent),
+    linear-gradient(180deg, var(--tech-bg-mid) 0%, var(--tech-bg) 45%, #020617 100%);
+  background-attachment: fixed;
+  color: var(--tech-text);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+::selection {
+  background: rgba(34, 211, 238, 0.25);
+  color: #f8fafc;
+}
+
+/* KPI 滚轮数字：首帧无 transition，挂载后再启用 */
+.rolling-digit-strip {
+  display: block;
+  will-change: transform;
+  transition: none;
+}
+
+.rolling-digit-strip.is-armed {
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--roll-delay, 0ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rolling-digit-strip.is-armed {
+    transition: none;
+  }
 }
